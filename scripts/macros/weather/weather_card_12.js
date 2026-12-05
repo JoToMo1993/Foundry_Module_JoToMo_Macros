@@ -267,13 +267,35 @@ const AdditionalInfoByWeatherWindAndLocation = [
     },
     {
         wind: ["Orkan"],
-        additionalInfo: "<p>Orkan:</p><ul>" +
-            "<li>Das Wetter wird ignoriert, es ist per definition <b>Starker Regen</b></li>" +
-            "<li>Reiserichtung wird am Ende des Tages mit einem D6 ausgewürfelt</li>" +
-            "<li>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</li>" +
-            "<li>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</li>" +
-            "<li>Offene Flammen werden gelöscht.</li>" +
-            "</ul>"
+        additionalInfo: "<p>Orkan:</p>" +
+            "<p>Das Wetter wird ignoriert, es ist per definition <b>Starker Regen</b></p>" +
+            "<p>Reise wird unterbrochen und am Ende des Tages wird mit einem D6 die Reiserichtung ausgewürfelt.</p>" +
+            "<p>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</p>" +
+            "<p>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</p>"
+    },
+    {
+        weather: ["Dichter Nebel"],
+        additionalInfo: "<p>&Reference[Disadvantage apply=false] auf Perceptionchecks, die sich auf Sehen verlassen.</p>" +
+            "<p>Kreaturen, die 15ft. oder weiter voneinander entfernt sind, gelten als &Reference[Heavily Obscured apply=false] zueinander.</p>"
+    },
+    {
+        weather: ["Starker Schneefall"],
+        additionalInfo: "<p>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</p>" +
+            "<p>Alles innerhalb des Bereichs mit starkem Schneefall ist &Reference[Lightly Obscured apply=false].</p>"
+    },
+    {
+        weather: ["Gewitter", "Starkes Gewitter", "Starker Schneefall", "Starker Regen", "Monsun", "Dichter Nebel"],
+        additionalInfo: "<p>Das maximale Reisetempo auf einer Route ist um eine Stufe reduziert. Nicht weniger als Slow.</p>"
+    },
+    {
+        weather: ["Starker Regen", "Starkes Gewitter", "Monsun"],
+        additionalInfo: "<p>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</p>" +
+            "<p>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</p>" +
+            "<p>Offene Flammen werden gelöscht.</p>"
+    },
+    {
+        weather: ["Monsun"],
+        additionalInfo: "<p>Reisegeschwindigkeit ist halbiert.</p>"
     },
     {
         wind: ["Sturmwind", "Orkan"],
@@ -294,33 +316,9 @@ const AdditionalInfoByWeatherWindAndLocation = [
             "</ul>"
     },
     {
-        weather: ["Dichter Nebel"],
-        additionalInfo: "<p>&Reference[Disadvantage apply=false] auf Perceptionchecks, die sich auf Sehen verlassen.</p>" +
-            "<p>Kreaturen, die 15ft. oder weiter voneinander entfernt sind, gelten als &Reference[Heavily Obscured apply=false] zueinander.</p>"
-    },
-    {
-        weather: ["Starker Schneefall"],
-        additionalInfo: "<p>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</p>" +
-            "<p>Alles innerhalb des Bereichs mit starkem Schneefall ist &Reference[Lightly Obscured apply=false].</p>"
-    },
-    {
-        weather: ["Gewitter", "Starkes Gewitter", "Starker Schneefall", "Starker Regen", "Monsun", "Dichter Nebel"],
-        additionalInfo: "<p>Das maximale Reisetempo auf einer Route ist um eine Stufe reduziert. Nicht weniger als Slow.</p>"
-    },
-    {
         wind: ["Sturmwind"],
         additionalInfo: "<p>Das maximale Reisetempo auf einer Route ist um eine Stufe reduziert. Nicht weniger als Slow.</p>"
     },
-    {
-        weather: ["Starker Regen", "Starkes Gewitter", "Monsun"],
-        additionalInfo: "<p>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</p>" +
-            "<p>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</p>" +
-            "<p>Offene Flammen werden gelöscht.</p>"
-    },
-    {
-        weather: ["Monsun"],
-        additionalInfo: "<p>Reisegeschwindigkeit ist halbiert.</p>"
-    }
 ]
 
 const WeatherDiceNameTranslate = {
