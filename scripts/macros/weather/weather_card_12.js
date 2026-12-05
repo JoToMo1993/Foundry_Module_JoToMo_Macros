@@ -266,6 +266,13 @@ const AdditionalInfoByWeatherWindAndLocation = [
         additionalInfo: "<p>Wasservorräte können aufgefüllt werden.</p>"
     },
     {
+        wind: ["Orkan"],
+        additionalInfo: "<ul>" +
+            "<li>Das Wetter wird ignoriert, es ist per definition <b>Starker Regen</b></li>" +
+            "<li>Reiserichtung wird am Ende des Tages mit einem D6 ausgewürfelt</li>" +
+            "</ul>"
+    },
+    {
         wind: ["Sturmwind", "Orkan"],
         additionalInfo: "<p>Sturmwind:" +
             "<ul>" +
