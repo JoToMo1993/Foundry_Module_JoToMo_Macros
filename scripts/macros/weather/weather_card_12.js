@@ -267,14 +267,17 @@ const AdditionalInfoByWeatherWindAndLocation = [
     },
     {
         wind: ["Orkan"],
-        additionalInfo: "<ul>" +
+        additionalInfo: "<p>Orkan:</p><ul>" +
             "<li>Das Wetter wird ignoriert, es ist per definition <b>Starker Regen</b></li>" +
             "<li>Reiserichtung wird am Ende des Tages mit einem D6 ausgewürfelt</li>" +
+            "<li>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</li>" +
+            "<li>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</li>" +
+            "<li>Offene Flammen werden gelöscht.</li>" +
             "</ul>"
     },
     {
         wind: ["Sturmwind", "Orkan"],
-        additionalInfo: "<p>Sturmwind:" +
+        additionalInfo: "<p>Sturmwind:</p>" +
             "<ul>" +
             "<li>&Reference[Disadvantage apply=false] bei Angriffswürfen mit Waffen.</li>" +
             "<li>&Reference[Disadvantage apply=false] auf Perceptionchecks, die sich auf das Hören verlassen.</li>" +
