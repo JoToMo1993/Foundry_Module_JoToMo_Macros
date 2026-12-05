@@ -455,13 +455,13 @@ async function getWeather(season, temp) {
 }
 
 const WindRoll = {
-    "wind1": () => new Roll("1d10"),
-    "wind2": () => new Roll("1d10")
+    "wind1": (weatherHasNebel) => weatherHasNebel ? new Roll("1d1") : new Roll("1d10"),
+    "wind2": (weatherHasNebel) => weatherHasNebel ? new Roll("1d3") : new Roll("1d10")
 };
 
-async function rollWind(testModeSource) {
+async function rollWind(testModeSource, weatherHasNebel) {
     if (testMode) return parseInt(document.getElementById(testModeSource).value);
-    let windRoll = WindRoll[testModeSource]().roll();
+    let windRoll = WindRoll[testModeSource](weatherHasNebel).roll();
     return windRoll.then(roll => {
         weatherDiceRolls[testModeSource] = roll;
         game.dice3d?.showForRoll(roll);
@@ -469,14 +469,14 @@ async function rollWind(testModeSource) {
     });
 }
 
-async function getWind(location) {
+async function getWind(location, weatherHasNebel) {
     switch (location) {
         case "Land":
-            let rollLand = rollWind("wind1");
+            let rollLand = rollWind("wind1", weatherHasNebel);
             return rollLand.then(roll => LandWind[roll - 1] + " [" + roll + "]");
         case "Ocean":
-            let rollOcean1 = rollWind("wind1");
-            let rollOcean2 = rollWind("wind2");
+            let rollOcean1 = rollWind("wind1", weatherHasNebel);
+            let rollOcean2 = rollWind("wind2", weatherHasNebel);
             return Promise.all([rollOcean1, rollOcean2])
                 .then(rolls => {
                     if (rolls[0] === rolls[1]) {
@@ -488,8 +488,8 @@ async function getWind(location) {
                     return OceanWind[rollOcean - 1] + " [" + rollOcean + "]";
                 });
         case "Cloudocean":
-            let rollCloudocean1 = rollWind("wind1");
-            let rollCloudocean2 = rollWind("wind2");
+            let rollCloudocean1 = rollWind("wind1", weatherHasNebel);
+            let rollCloudocean2 = rollWind("wind2", weatherHasNebel);
             return Promise.all([rollCloudocean1, rollCloudocean2])
                 .then(rolls => {
                     if (rolls[0] === rolls[1]) {
@@ -679,8 +679,8 @@ async function dialogSubmit(formdata) {
     let tempPromise = testMode ?
         new Promise((resolve => resolve(parseInt(formdata.temperature)))) :
         getTemp(locationSeason);
-    let windPromise = getWind(area);
     let weatherPromise = tempPromise.then(temp => getWeather(locationSeason, temp));
+    let windPromise = weatherPromise.then(weather => getWind(area, /Nebel/.test(weather)));
 
     Promise.all([tempPromise, windPromise, weatherPromise])
         .then(values => {
