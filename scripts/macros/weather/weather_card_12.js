@@ -268,18 +268,19 @@ const AdditionalInfoByWeatherWindAndLocation = [
     {
         wind: ["Orkan"],
         additionalInfo: "<p>Orkan:</p><ul>" +
-            "<li>Das Wetter wird ignoriert, es ist per definition <b>Starker Regen</b></li>" +
+            "<li>Das Wetter wird ignoriert. Es ist per Definition <b>Starker Regen</b></li>" +
             "<li>Reise wird unterbrochen und am Ende des Tages wird mit einem D6 die Reiserichtung ausgewürfelt.</li>" +
             "<li>Kreaturen in diesem Bereich haben &Reference[Disadvantage apply=false] bei allen Perception Checks.</li>" +
             "<li>Alles innerhalb des Bereichs mit starkem Regen ist &Reference[Lightly Obscured apply=false].</li>" +
             "</ul>"
     },
     {
-        weather: ["Gewitter", "Starkes Gewitter", "Starker Schneefall", "Starker Regen", "Monsun", "Dichter Nebel"],
+        weather: ["Gewitter", "Starkes Gewitter", "Starker Schneefall", "Starker Regen", "Monsun", "Dichter Nebel",
+            "Leichter Nebel",],
         additionalInfo: "<p>Wettereffekte:</p>"
     },
     {
-        weather: ["Dichter Nebel"],
+        weather: ["Dichter Nebel", "Leichter Nebel",],
         additionalInfo: "<ul>" +
             "<li>&Reference[Disadvantage apply=false] auf Perceptionchecks, die sich auf Sehen verlassen.</li>" +
             "<li>Kreaturen, die 15ft. oder weiter voneinander entfernt sind, gelten als &Reference[Heavily Obscured apply=false] zueinander.</li>" +
